@@ -190,7 +190,7 @@ export function renderIssue(source, { logo, localLogo, figure, localFigure, kit 
     : '';
   const logoUrl = logo ? httpsUrl(logo) : !kit && localLogo;
   if (!logoUrl) throw new Error('Draft mode requires a public HTTPS logo URL');
-  const logoTag = imageTag(logoUrl, 'Truth to Live By', 210);
+  const logoTag = imageTag(logoUrl, 'Truth to Live By', 492);
   const html =
     '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
     '<meta name="viewport" content="width=device-width, initial-scale=1"><title>' +
@@ -200,11 +200,16 @@ export function renderIssue(source, { logo, localLogo, figure, localFigure, kit 
     '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:' +
     paper +
     ';color:#1A1A1A;font-family:Arial,sans-serif;font-size:16px;line-height:1.6">' +
-    '<tr><td style="padding:24px">' +
+    '<tr><td align="center" style="padding:4px 0 30px">' +
+    '<table role="presentation" width="88%" cellspacing="0" cellpadding="0">' +
+    '<tr><td align="center" style="padding:0 3% 48px">' +
     logoTag +
     '</td></tr><tr><td bgcolor="' +
     red +
-    '" height="6" style="font-size:0;line-height:6px">&nbsp;</td></tr><tr><td style="padding:0 24px 24px">' +
+    '" height="6" style="background-color:' +
+    red +
+    ';font-size:0;line-height:6px">&nbsp;</td></tr></table></td></tr>' +
+    '<tr><td style="padding:0 24px 24px">' +
     chunks.join('\n') +
     '<p style="margin:24px 0 0;font-size:12px;letter-spacing:1px;color:' +
     red +
