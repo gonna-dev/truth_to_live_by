@@ -14,7 +14,7 @@ Use a separate, stable output folder per edition. Open `newsletter.html` and rev
 
 ## Kit account and pilot
 
-1. Select the Free plan. In Kit, verify the sender address, configure the sender address footer, and identify an available email template that accepts full HTML. Put a v4 API key in the process environment as `KIT_API_KEY` through local secret storage. Keep it out of chat, Git, command arguments and output files.
+1. Select the Free plan. In Kit, verify the sender and set the mailing address under Settings → Email. Use the Text only Classic template with Kit's native mailing address and unsubscribe footer. The draft renderer supplies the branded body and signoff. Footer variables belong in the Kit template because they appeared as literal text when inserted into the API body. Put a v4 API key in the process environment as `KIT_API_KEY` through local secret storage. Keep it out of chat, Git, command arguments and output files.
 2. Use the landscape newsletter wordmark from the published Discipline edition as the header logo. The pilot uses its [existing public image](https://media.beehiiv.com/uploads/asset/file/3bea426e-7a2a-4b1c-91e1-739ac0b9fe8d/truthtoliveby_logo_1.jpg). Move that same asset to Kit or the project's public media host before retiring Beehiiv hosting. Use a public HTTPS URL for the Discipline graph if that edition is ever drafted in Kit.
 3. Use the Spotlight Effect package with the same stable output folder and the Kit template ID and verified sender.
 

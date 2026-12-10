@@ -185,9 +185,6 @@ export function renderIssue(source, { logo, localLogo, figure, localFigure, kit 
       }
       return '<p style="margin:0 0 16px">' + inline(lines.join(' ')) + '</p>';
     });
-  const footer = kit
-    ? '<p style="font-size:13px">{{ address }}<br><a href="{{ unsubscribe_url }}">Unsubscribe</a></p>'
-    : '';
   const logoUrl = logo ? httpsUrl(logo) : !kit && localLogo;
   if (!logoUrl) throw new Error('Draft mode requires a public HTTPS logo URL');
   const logoTag = imageTag(logoUrl, 'Truth to Live By', 492);
@@ -215,9 +212,7 @@ export function renderIssue(source, { logo, localLogo, figure, localFigure, kit 
     red +
     '">' +
     signoff +
-    '</p>' +
-    footer +
-    '</td></tr></table></td></tr></table></body></html>';
+    '</p></td></tr></table></td></tr></table></body></html>';
   return { subject, preview_text, html };
 }
 
