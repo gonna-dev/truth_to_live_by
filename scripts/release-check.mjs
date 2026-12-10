@@ -26,13 +26,22 @@ if (
   issues.push('Final terms must be reviewed.');
 if (!config.contactVerified || !validEmail(env.PUBLIC_CONTACT_EMAIL))
   issues.push('Configure and verify the brand contact mailbox.');
-const newsletterEnabled = newsletterConfig(env).enabled;
+const newsletter = newsletterConfig(env);
+const newsletterEnabled = newsletter.enabled;
+if (
+  newsletter.provider === 'kit' &&
+  (!newsletterEnabled || config.newsletterProvider !== 'kit' || !config.newsletterVerified)
+) {
+  issues.push(
+    'Approve the Kit privacy notice and record verified Kit signup and double opt-in before release.',
+  );
+}
 if (
   (newsletterEnabled && !config.newsletterVerified) ||
   (!newsletterEnabled && !config.temporaryNewsletterPlaceholderApproved)
 )
   issues.push(
-    'Verify beehiiv signup, confirmation, errors and double opt-in, or obtain explicit temporary-placeholder approval.',
+    'Verify newsletter signup, confirmation, errors and double opt-in, or obtain explicit temporary-placeholder approval.',
   );
 if (content.articles.length < config.minimumArticles)
   issues.push(

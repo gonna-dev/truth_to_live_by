@@ -62,15 +62,44 @@ export function validEmail(value) {
     : '';
 }
 
+export function validKitSignup(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' &&
+      /^[a-z0-9][a-z0-9-]*\.kit\.com$/.test(url.hostname) &&
+      !['app.kit.com', 'api.kit.com', 'www.kit.com', 'help.kit.com', 'developers.kit.com'].includes(
+        url.hostname,
+      ) &&
+      !url.username &&
+      !url.password &&
+      !url.port &&
+      !url.search &&
+      !url.hash &&
+      /^\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname)
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
 export function newsletterConfig(env) {
+  const enabled = env.PUBLIC_PRIVACY_READY === 'true' && env.PUBLIC_NEWSLETTER_ENABLED === 'true';
+  if (env.PUBLIC_NEWSLETTER_PROVIDER === 'kit') {
+    const signup = validKitSignup(env.PUBLIC_KIT_SIGNUP_URL);
+    return {
+      provider: 'kit',
+      embed: '',
+      signup: enabled ? signup : '',
+      enabled: enabled && Boolean(signup),
+    };
+  }
   const embed = validEmbed(env.PUBLIC_BEEHIIV_EMBED_URL);
   const signup = validSignup(env.PUBLIC_BEEHIIV_SIGNUP_URL);
   return {
+    provider: 'beehiiv',
     embed,
     signup,
-    enabled:
-      env.PUBLIC_PRIVACY_READY === 'true' &&
-      env.PUBLIC_NEWSLETTER_ENABLED === 'true' &&
-      Boolean(embed && signup),
+    enabled: enabled && Boolean(embed && signup),
   };
 }

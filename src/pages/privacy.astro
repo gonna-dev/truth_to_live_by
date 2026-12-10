@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { brand } from '../config/brand';
+import { newsletterConfig } from '../lib/integrations.mjs';
+import { previewMode } from '../lib/content';
+const newsletter = newsletterConfig(import.meta.env);
+const usesKit = !previewMode && newsletter.enabled && newsletter.provider === 'kit';
 ---
 
 <Base
@@ -14,7 +18,7 @@ import { brand } from '../config/brand';
       <p class="lede">Clear information about what this website does with your data.</p>
     </header>
     <div class="prose-page">
-      <p class="small">Last updated: 1 October 2026.</p>
+      <p class="small">Last updated: {usesKit ? '10 December 2026' : '1 October 2026'}.</p>
 
       <h2>Who is responsible</h2>
       <p>
@@ -50,17 +54,30 @@ import { brand } from '../config/brand';
       </p>
 
       <h2>The newsletter</h2>
-      <p>
-        The One Truth to Live By newsletter is provided through beehiiv. Where the embedded signup
-        form is enabled, the visitor’s browser may connect to beehiiv as the newsletter section
-        approaches the viewport, before an email address is submitted. Beehiiv may then receive
-        technical request information such as the visitor’s IP address, browser or device details,
-        requested form and referring page. The website does not receive the email address directly.
-        Submitting the form sends the address to beehiiv, and Truth to Live By and beehiiv process
-        the address, subscription and confirmation status, and the technical, acquisition and
-        engagement information that beehiiv records for operating the newsletter. When the embedded
-        form is disabled, the newsletter link opens the Truth to Live By publication on beehiiv.
-      </p>
+      {usesKit ? (
+        <p>
+          Kit provides the One Truth to Live By newsletter. The Subscribe button opens a page hosted
+          by Kit. Kit receives technical information when you open that page and receives your email
+          address when you submit it. Truth to Live By and Kit use your address, subscription and
+          confirmation status to manage and deliver the newsletter. Kit may also record delivery and
+          engagement information. This website does not receive your email address directly. Older
+          editions may still be available on beehiiv. See{' '}
+          <a href="https://kit.com/privacy">Kit’s privacy notice</a>.
+        </p>
+      ) : (
+        <p>
+          The One Truth to Live By newsletter is provided through beehiiv. Where the embedded signup
+          form is enabled, the visitor’s browser may connect to beehiiv as the newsletter section
+          approaches the viewport, before an email address is submitted. Beehiiv may then receive
+          technical request information such as the visitor’s IP address, browser or device details,
+          requested form and referring page. The website does not receive the email address
+          directly. Submitting the form sends the address to beehiiv, and Truth to Live By and
+          beehiiv process the address, subscription and confirmation status, and the technical,
+          acquisition and engagement information that beehiiv records for operating the newsletter.
+          When the embedded form is disabled, the newsletter link opens the Truth to Live By
+          publication on beehiiv.
+        </p>
+      )}
       <p>
         Newsletter messages are sent on the basis of consent. A subscriber can withdraw consent at
         any time by using the unsubscribe link in an email or contacting Truth to Live By. Active
@@ -120,11 +137,14 @@ import { brand } from '../config/brand';
 
       <h2>Service providers and international transfers</h2>
       <p>
-        Cloudflare provides hosting, delivery and security; beehiiv provides the newsletter service;
-        and Google provides Gmail and YouTube. These providers may process information outside
-        Ireland or the European Economic Area. Where required, transfers are protected through an
-        applicable adequacy framework or contractual safeguards such as the European Commission’s
-        Standard Contractual Clauses. Each provider also publishes its own privacy information.
+        Cloudflare provides hosting, delivery and security.{' '}
+        {usesKit
+          ? 'Kit provides the newsletter service.'
+          : 'Beehiiv provides the newsletter service.'}{' '}
+        Google provides Gmail and YouTube. These providers may process information outside Ireland
+        or the European Economic Area. Where required, transfers are protected through an applicable
+        adequacy framework or contractual safeguards such as the European Commission’s Standard
+        Contractual Clauses. Each provider also publishes its own privacy information.
       </p>
 
       <h2>Rights and requests</h2>
