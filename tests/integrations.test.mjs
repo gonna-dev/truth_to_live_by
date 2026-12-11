@@ -21,6 +21,11 @@ test('Kit signup requires both gates and an HTTPS hosted landing page', () => {
     signup: env.PUBLIC_KIT_SIGNUP_URL,
     enabled: true,
   });
+  const newsletterSite = 'https://truthtoliveby.kit.com/';
+  assert.equal(
+    newsletterConfig({ ...env, PUBLIC_KIT_SIGNUP_URL: newsletterSite }).signup,
+    newsletterSite,
+  );
   for (const key of ['PUBLIC_PRIVACY_READY', 'PUBLIC_NEWSLETTER_ENABLED']) {
     assert.equal(newsletterConfig({ ...env, [key]: 'false' }).signup, '');
   }

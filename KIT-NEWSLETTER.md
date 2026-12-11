@@ -28,7 +28,7 @@ The command records the ID in `draft.json`. If creation returns an uncertain res
 
 ## Website and audience cutover
 
-1. Create a Kit-hosted landing page with double opt-in. Test successful confirmation and invalid-input recovery using an approved address. Verify the sender, footer and privacy copy with the owner.
+1. Use the existing [Kit newsletter site](https://truthtoliveby.kit.com/) as the hosted signup page. Its public home has the email form. The internal Newsletter site form's API embed URL returns 404 when opened directly. Test successful confirmation and invalid-input recovery using an approved address. Verify the sender, footer and privacy copy with the owner.
 2. With both December Beehiiv editions delivered, export the audience privately and import confirmed eligible subscribers into Kit under a migration tag. Exclude unsubscribed and suppressed addresses. Save only aggregate reconciliation counts in the project.
 3. Prepare the site review build with `PUBLIC_NEWSLETTER_PROVIDER=kit`, the landing page as `PUBLIC_KIT_SIGNUP_URL`, and the existing privacy/newsletter flags set to true in the review environment. The Kit link is disabled in preview mode. The production release check requires Kit-specific verification in `config/release.json`. Record the reviewed privacy date and Kit verification evidence before updating release settings. Deploy only the approved change.
 4. Verify the live link and reconcile any signups that reached Beehiiv during cutover. If the hosted route fails, restore the previous deployment and preserve any Kit signups for reconciliation. Keep access to the existing Beehiiv archive and the local issue packages.

@@ -75,7 +75,7 @@ export function validKitSignup(value) {
       !url.port &&
       !url.search &&
       !url.hash &&
-      /^\/[a-zA-Z0-9_-]+\/?$/.test(url.pathname)
+      /^\/(?:[a-zA-Z0-9_-]+\/?)?$/.test(url.pathname)
       ? url.href
       : '';
   } catch {

@@ -69,7 +69,7 @@ test('newsletter matches the verified production and disabled preview states', a
   } else {
     if (process.env.PUBLIC_NEWSLETTER_PROVIDER === 'kit') {
       const kitSignup = page.getByRole('link', { name: 'Subscribe', exact: true });
-      await expect(kitSignup).toHaveAttribute('href', /^https:\/\/[^/]+\.kit\.com\//);
+      await expect(kitSignup).toHaveAttribute('href', process.env.PUBLIC_KIT_SIGNUP_URL!);
       await expect(page.locator('input[type=email], iframe')).toHaveCount(0);
       await page.goto('/privacy/');
       await expect(
