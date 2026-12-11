@@ -160,3 +160,8 @@ Rendering and saved settings are verified. With explicit owner authorization, on
 Owner review of the completed preview; the remaining verified public video requirement; remaining end-to-end beehiiv verification; production privacy configuration; search-engine indexability approval; then explicit public publication approval. The three-article minimum is met, and contact-mail delivery and spam placement are verified. Do not lower release checks to bypass the remaining requirements.
 
 Feature branch `codex/website-v1` is pushed. No PR has been opened, Cloudflare Pages project created, domain connected or public preview published. Existing repository history is preserved. Deployment commands and rollback plan are in DEPLOYMENT.md. Maintenance guidance is in CONTENT.md and ARCHITECTURE.md. No new paid services were introduced; account pricing/entitlements must be checked before launch.
+## 11 December 2026 Kit signup verification
+
+The owner submitted a fresh signup on the Kit newsletter site, received Kit's confirmation email, and reached the subscription-confirmed page. The Kit forms API returned an active subscriber for that test. The delivered message showed the configured mailing address and unsubscribe link. Gmail displayed a suspicious-message warning, so this verifies double opt-in and delivery to the test mailbox only.
+
+The production cutover uses the verified Kit site from the release configuration. Five newsletter posts were verified on Kit, and the two scheduled Beehiiv copies were returned to drafts. The Cloudflare production build keeps the existing privacy and editorial checks. Hosted preview behavior and the published Ideas library retain their existing settings.

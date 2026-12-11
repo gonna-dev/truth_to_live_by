@@ -11,6 +11,7 @@ const config = newsletterConfig({
   PUBLIC_BEEHIIV_SIGNUP_URL: import.meta.env.PUBLIC_BEEHIIV_SIGNUP_URL || brand.newsletterUrl,
 });
 const enabled = config.enabled && !previewMode;
+const kit = enabled && config.provider === 'kit';
 ---
 
 <section
@@ -28,7 +29,18 @@ const enabled = config.enabled && !previewMode;
     <p class="small">A little perspective for the life you’re already living.</p>
   </div>
   <div class="newsletter-action">
-    {enabled ? (
+    {kit ? (
+      <>
+        <p>
+          Join the newsletter. You can unsubscribe at any time. Read our{' '}
+          <a href="/privacy/">Privacy Notice</a> before subscribing.
+        </p>
+        <a class="button button-light" href={config.signup}>
+          Subscribe
+        </a>
+        <p class="small">Opens the secure signup page hosted by Kit.</p>
+      </>
+    ) : enabled ? (
       <>
         <p>
           Join the newsletter. You can unsubscribe at any time. Read our{' '}
@@ -72,7 +84,10 @@ const enabled = config.enabled && !previewMode;
           Our newsletter has a home on beehiiv. Visit the publication to learn more and join the
           list.
         </p>
-        <a class="button button-light" href={config.signup || brand.newsletterUrl}>
+        <a
+          class="button button-light"
+          href={(config.provider === 'beehiiv' && config.signup) || brand.newsletterUrl}
+        >
           Visit the newsletter <span aria-hidden="true">↗</span>
         </a>
         <p class="small">

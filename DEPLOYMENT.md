@@ -29,7 +29,7 @@ EDITORIAL_APPROVED=true
 RELEASE_APPROVED=true
 ```
 
-Set approval flags only after their corresponding review. Update `config/release.json` to reflect actual verification, including `completedPreviewApprovedForPublication`. If the owner explicitly approves temporarily launching without signup, record `temporaryNewsletterPlaceholderApproved`; all other release requirements still apply. Do not reduce content minimums to silence failures.
+Set approval flags only after their corresponding review. Update `config/release.json` to reflect actual verification, including `completedPreviewApprovedForPublication`. When the production config selects Kit, the Cloudflare main build reads its public signup URL and verified signup state from that file. Keep the Cloudflare privacy and release approvals in the environment. If the owner explicitly approves temporarily launching without signup, record `temporaryNewsletterPlaceholderApproved`; all other release requirements still apply. Do not reduce content minimums to silence failures.
 
 ## Deployment workflow
 

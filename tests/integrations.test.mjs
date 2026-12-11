@@ -8,6 +8,38 @@ import {
   youtubeEmbed,
 } from '../src/lib/integrations.mjs';
 
+test('Kit signup requires both gates and an HTTPS hosted landing page', () => {
+  const env = {
+    PUBLIC_NEWSLETTER_PROVIDER: 'kit',
+    PUBLIC_KIT_SIGNUP_URL: 'https://example.kit.com/newsletter-signup',
+    PUBLIC_PRIVACY_READY: 'true',
+    PUBLIC_NEWSLETTER_ENABLED: 'true',
+  };
+  assert.deepEqual(newsletterConfig(env), {
+    provider: 'kit',
+    embed: '',
+    signup: env.PUBLIC_KIT_SIGNUP_URL,
+    enabled: true,
+  });
+  const newsletterSite = 'https://truthtoliveby.kit.com/';
+  assert.equal(
+    newsletterConfig({ ...env, PUBLIC_KIT_SIGNUP_URL: newsletterSite }).signup,
+    newsletterSite,
+  );
+  for (const key of ['PUBLIC_PRIVACY_READY', 'PUBLIC_NEWSLETTER_ENABLED']) {
+    assert.equal(newsletterConfig({ ...env, [key]: 'false' }).signup, '');
+  }
+  for (const url of [
+    'https://example.kit.com.evil.test/signup',
+    'http://example.kit.com/signup',
+    'https://app.kit.com/settings',
+    'https://example.kit.com/signup?example=1',
+    '',
+  ]) {
+    assert.equal(newsletterConfig({ ...env, PUBLIC_KIT_SIGNUP_URL: url }).enabled, false);
+  }
+});
+
 test('YouTube embeds keep a fixed privacy-enhanced origin and extract only a valid ID', () => {
   for (const input of [
     'https://www.youtube.com/shorts/7Gx-8crjg58',

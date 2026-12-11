@@ -67,6 +67,16 @@ test('newsletter matches the verified production and disabled preview states', a
     );
     await expect(page.locator('input[type=email], iframe')).toHaveCount(0);
   } else {
+    if (process.env.PUBLIC_NEWSLETTER_PROVIDER === 'kit') {
+      const kitSignup = page.getByRole('link', { name: 'Subscribe', exact: true });
+      await expect(kitSignup).toHaveAttribute('href', process.env.PUBLIC_KIT_SIGNUP_URL!);
+      await expect(page.locator('input[type=email], iframe')).toHaveCount(0);
+      await page.goto('/privacy/');
+      await expect(
+        page.getByText('Kit provides the One Truth to Live By newsletter.', { exact: false }),
+      ).toBeVisible();
+      return;
+    }
     await expect(page.getByText('Join the newsletter.')).toBeVisible();
     await expect(page.getByTitle('Subscribe to One Truth to Live By with beehiiv')).toHaveAttribute(
       'src',
@@ -136,8 +146,16 @@ test('privacy and terms match the reviewed services and retention rules', async 
   await expect(page.getByText(/Mark Walsh is the data controller/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'The website and hosting' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'The newsletter' })).toBeVisible();
-  await expect(page.getByText(/browser may connect to beehiiv/)).toBeVisible();
-  await expect(page.getByText(/before an email address is submitted/)).toBeVisible();
+  if (!buildStatus.preview && process.env.PUBLIC_NEWSLETTER_PROVIDER === 'kit') {
+    await expect(page.getByRole('link', { name: 'Kit’s privacy notice' })).toHaveAttribute(
+      'href',
+      'https://kit.com/privacy',
+    );
+    await expect(page.getByText(/browser may connect to beehiiv/)).toHaveCount(0);
+  } else {
+    await expect(page.getByText(/browser may connect to beehiiv/)).toBeVisible();
+    await expect(page.getByText(/before an email address is submitted/)).toBeVisible();
+  }
   await expect(page.getByText(/deleted within 24 months/)).toBeVisible();
   await expect(
     page.getByText(/Operational publishing logs are retained for 12 months/),

@@ -1,7 +1,8 @@
 {
   "repository": "https://github.com/gonna-dev/truth_to_live_by",
-  "newsletterProvider": "beehiiv",
-  "publicationSlug": "one-truth-to-live-by-newsletter",
+  "newsletterProvider": "kit",
+  "newsletterSignupUrl": "https://truthtoliveby.kit.com/",
+  "publicationSlug": "truthtoliveby",
   "privacyNoticeApproved": true,
   "termsApproved": true,
   "newsletterVerified": true,
