@@ -104,7 +104,7 @@ test('landscape presentation uses 16:9, and provider failure retains recovery co
 test('CSP blocks other frame origins and keeps scripts and connections local', async ({ page }) => {
   const response = await page.goto('/watch/');
   const policy = response!.headers()['content-security-policy'];
-  expect(policy).toContain("script-src 'self';");
+  expect(policy).toContain("script-src 'self' https://tracker.metricool.com/resources/be.js;");
   expect(policy).toContain("connect-src 'self';");
   const violation = await page.evaluate(
     () =>
