@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { brand } from '../config/brand';
 import { newsletterConfig } from '../lib/integrations.mjs';
-import { previewMode } from '../lib/content';
+import { indexable, previewMode } from '../lib/content';
 const newsletter = newsletterConfig(import.meta.env);
 const usesKit = !previewMode && newsletter.enabled && newsletter.provider === 'kit';
 ---
@@ -30,10 +30,9 @@ const usesKit = !previewMode && newsletter.enabled && newsletter.provider === 'k
 
       <h2>The website and hosting</h2>
       <p>
-        This is a static website. It does not create visitor accounts and does not include an
-        advertising tracker, analytics service or website contact form. Fonts, thumbnails and
-        illustrations are served with the site. The site does not deliberately set cookies or
-        local-storage identifiers before a visitor chooses to play a YouTube video.
+        This is a static website. There are no visitor accounts or website contact forms. Fonts,
+        thumbnails and illustrations are served with the site. The site does not deliberately set
+        cookies or local-storage identifiers before a visitor chooses to play a YouTube video.
       </p>
       <p>
         Cloudflare hosts, delivers and protects the website. In doing so, Cloudflare may process
@@ -43,6 +42,18 @@ const usesKit = !previewMode && newsletter.enabled && newsletter.provider === 'k
         Truth to Live By does not currently use Cloudflare Web Analytics or receive individual
         visitor profiles.
       </p>
+
+      {indexable && (
+        <>
+          <h2>Website analytics</h2>
+          <p>
+            We use Metricool to measure visits and which pages are read. Your browser connects to
+            Metricool, which uses the visitor IP address to estimate country and count visits.
+            Metricool reports aggregated website activity and says its website tracker does not
+            use cookies. See <a href="https://metricool.com/privacy-policy/">Metricool’s privacy policy</a>.
+          </p>
+        </>
+      )}
 
       <h2>Playing videos</h2>
       <p>

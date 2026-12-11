@@ -71,6 +71,7 @@ const imageUrl = new URL(image, brand.url).href;
         },
       )}
     ></script>
+    {indexable && <script is:inline defer src="/metricool.js"></script>}
     <slot name="head" />
   </head>
   <body>
