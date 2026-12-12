@@ -6,6 +6,7 @@ import {
   validEmail,
   newsletterConfig,
   youtubeEmbed,
+  metricoolTrackerUrl,
 } from '../src/lib/integrations.mjs';
 
 test('Kit signup requires both gates and an HTTPS hosted landing page', () => {
@@ -92,6 +93,25 @@ test('external integration URLs reject script, lookalike, credential and insecur
     'https://example.beehiiv.com/subscribe',
   );
 });
+test('Metricool permits only its approved HTTPS tracker endpoint', () => {
+  const endpoint = 'https://tracker.metricool.com/resources/be.js';
+  assert.equal(metricoolTrackerUrl(), endpoint);
+  assert.equal(metricoolTrackerUrl(endpoint), endpoint);
+  for (const candidate of [
+    '',
+    'javascript:alert(1)',
+    'http://tracker.metricool.com/resources/be.js',
+    'https://tracker.metricool.com.evil.test/resources/be.js',
+    'https://user:pass@tracker.metricool.com/resources/be.js',
+    'https://tracker.metricool.com:8443/resources/be.js',
+    'https://tracker.metricool.com/resources/other.js',
+    endpoint + '?preview=true',
+    endpoint + '#tracker',
+  ]) {
+    assert.equal(metricoolTrackerUrl(candidate), '', candidate);
+  }
+});
+
 test('contact rejects header injection and malformed addresses', () => {
   for (const value of [
     '',
