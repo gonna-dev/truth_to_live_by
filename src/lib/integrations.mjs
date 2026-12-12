@@ -1,3 +1,9 @@
+const metricoolEndpoint = 'https://tracker.metricool.com/resources/be.js';
+
+export function metricoolTrackerUrl(value = metricoolEndpoint) {
+  return value === metricoolEndpoint ? metricoolEndpoint : '';
+}
+
 export function validEmbed(value) {
   if (!value) return '';
   try {
