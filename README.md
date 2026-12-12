@@ -21,7 +21,7 @@ The website is live on Cloudflare Pages. The approved production library contain
 
 ## Run locally
 
-Use Node 24 (Node >=22.12 is required) and npm. From this directory:
+Use Node 24 (Node >=22.23.4 is required) and npm. From this directory:
 
 ```sh
 npm ci
