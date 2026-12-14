@@ -44,11 +44,11 @@ sources:
     publisher: "Negotiation and Conflict Management Research"
     publication_date: 2016-04-06
     note: "Acknowledging responsibility mattered in participants’ ratings of hypothetical apologies. The study did not measure repair after family conversations."
-  - title: "Safety Planning"
-    url: https://www.womensaid.ie/get-help/your-rights-options/safety-planning/
+  - title: "NO MORE Global Directory"
+    url: https://nomoredirectory.org/
     classification: interpretation
-    author: "Women’s Aid Ireland"
-    note: "Specialist safety-planning guidance for situations involving threats or abusive control."
+    author: "The NO MORE Foundation"
+    note: "A country and territory directory of specialist domestic and sexual violence support services."
 ---
 
 If someone at dinner asks why you’re still single, try this: ‘I’m happy to see you. I’m keeping that part of my life private.’
@@ -81,7 +81,7 @@ If nothing comes to mind, leave yourself a moment. You can pass the potatoes, ta
 
 > I didn’t say anything yesterday, but I’d rather you didn’t ask about my dating life at family dinners.
 
-If there’s a real risk of threats or retaliation, choose the response that feels safest. That may mean keeping the peace in the moment and speaking privately to someone you trust or a specialist service when it’s safe to do so. [Women’s Aid Ireland](https://www.womensaid.ie/get-help/your-rights-options/safety-planning/)
+If there’s a real risk of threats or retaliation, choose the response that feels safest. That may mean keeping the peace in the moment and speaking privately to someone you trust or a specialist service when it’s safe to do so. The [NO MORE Global Directory](https://nomoredirectory.org/) can help you find domestic abuse support in your country or territory.
 
 ## If you’re the host or the one who asked
 
