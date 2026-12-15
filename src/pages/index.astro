@@ -7,8 +7,10 @@ import { library } from '../lib/content';
 import { isPublic } from '../lib/publication.mjs';
 import { brand } from '../config/brand';
 const { articles, pillars, videos } = await library();
-const selectedVideo = videos[0];
 const featured = articles.find((a) => a.data.featured) ?? articles[0];
+const selectedVideo =
+  videos.find((video) => video.id === featured?.data.related_video?.id && isPublic(video)) ??
+  videos[0];
 const latest = articles.filter((a) => a.id !== featured?.id).slice(0, 3);
 const pillarTitle = (id: string) => pillars.find((p) => p.id === id)?.data.title ?? id;
 ---
