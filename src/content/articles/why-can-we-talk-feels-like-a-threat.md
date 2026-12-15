@@ -15,6 +15,7 @@ placeholder: false
 takeaway: "Separate what the message says from what you’re predicting, then ask for one detail if it’s safe to do so."
 evidence_note: "Research on uncertain threat, rejection sensitivity and interpretation bias helps explain why ambiguous social information can attract negative predictions. No cited study establishes that the phrase “Can we talk?” is a unique trigger, and one worried reaction does not identify a psychological trait or disorder. The practical framework is an editorial application, not treatment."
 related_articles: [nobody-cares-and-that-can-set-you-free, the-space-between-listening-and-replying, not-every-question-needs-an-answer-today]
+related_video: the-message-created-uncertainty-not-proof
 sources:
   - title: "Uncertainty and anticipation in anxiety: an integrated neurobiological and psychological perspective"
     url: https://pubmed.ncbi.nlm.nih.gov/23783199/

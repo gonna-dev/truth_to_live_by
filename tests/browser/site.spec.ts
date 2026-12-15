@@ -95,7 +95,10 @@ test('confirmation page removes beehiiv token from the visible URL', async ({ pa
 test('preview labels an unpublished homepage video', async ({ page }) => {
   await page.goto('/');
   const label = page.getByText('Scheduled preview video', { exact: true });
-  const selectedVideo = manifest.videos[0];
+  const videoUrl = await page.locator('ttlb-video').evaluateAll((players) =>
+    players[0]?.getAttribute('data-video-url'),
+  );
+  const selectedVideo = manifest.videos.find((video: { url: string }) => video.url === videoUrl);
   const unpublished =
     selectedVideo &&
     (selectedVideo.draft ||
