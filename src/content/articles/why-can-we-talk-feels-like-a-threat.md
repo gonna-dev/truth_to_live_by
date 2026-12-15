@@ -9,7 +9,7 @@ pillar: relationships
 tags: [uncertainty, communication, rejection sensitivity, anxiety]
 hero_image: ../../assets/connection.svg
 hero_alt: "An original illustration of an empty bench beneath a tree, overlooking a quiet green landscape."
-featured: true
+featured: false
 draft: false
 placeholder: false
 takeaway: "Separate what the message says from what you’re predicting, then ask for one detail if it’s safe to do so."
