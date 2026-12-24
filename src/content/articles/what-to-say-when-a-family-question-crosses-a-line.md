@@ -14,6 +14,7 @@ draft: false
 placeholder: false
 takeaway: "Decide what you want to share, choose a line that sounds like you, and give someone else the same room to decline."
 evidence_note: "Research supports that some single adults feel pressure to partner and that families can have different expectations about privacy. It gives no estimate of how often intrusive questions occur at Christmas. The dinner scene is fictional. The suggested replies are editorial examples, and the studies cited did not test how relatives respond to them."
+related_video: when-someone-asks-what-you-earn
 related_articles: [why-can-we-talk-feels-like-a-threat, why-adult-friendships-need-rituals]
 sources:
   - title: "Social Network Pressure on Women and Men to Enter a Romantic Relationship and Fear of Being Single"
