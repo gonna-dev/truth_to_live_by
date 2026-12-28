@@ -9,7 +9,7 @@ pillar: relationships
 tags: [family, privacy, boundaries, Christmas, communication]
 hero_image: ../../assets/connection.svg
 hero_alt: "An illustration of an empty bench beneath a tree in a quiet green landscape."
-featured: true
+featured: false
 draft: false
 placeholder: false
 takeaway: "Decide what you want to share, choose a line that sounds like you, and give someone else the same room to decline."
