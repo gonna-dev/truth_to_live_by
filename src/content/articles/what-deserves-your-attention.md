@@ -13,6 +13,7 @@ draft: false
 placeholder: false
 takeaway: Before asking how to fit more into your day, choose one thing that deserves your undivided attention. Give it a small protected place and leave a clear note for whatever must wait.
 evidence_note: Interruption research supports costs such as resumption lag, errors and, in some task transitions, attention residue. Effects vary by task, timing and context, and the evidence does not justify a universal recovery-time figure or the claim that all switching is harmful. The attention audit is an editorial exercise, not a tested intervention.
+related_video: the-ping-you-ignored
 related_articles: [nobody-cares-and-that-can-set-you-free, why-can-we-talk-feels-like-a-threat]
 sources:
   - title: A systematic review of the psychological literature on interruption and its patient safety implications
