@@ -9,7 +9,7 @@ pillar: living-well
 tags: [self-tracking, habits, sleep, exercise, wellbeing]
 hero_image: ../../assets/attention.svg
 hero_alt: An original illustration of an open book, a cup and an olive branch beside a sunlit window.
-featured: true
+featured: false
 draft: false
 placeholder: false
 takeaway: "Give optional tracking a question, a decision and a review date. Keep clinician-directed monitoring in place unless your care team advises a change."
