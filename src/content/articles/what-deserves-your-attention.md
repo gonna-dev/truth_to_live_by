@@ -8,7 +8,7 @@ pillar: self
 tags: [attention, interruption, reflection, everyday life]
 hero_image: ../../assets/attention.svg
 hero_alt: An original illustration of an open book, a cup and an olive branch beside a sunlit window.
-featured: true
+featured: false
 draft: false
 placeholder: false
 takeaway: Before asking how to fit more into your day, choose one thing that deserves your undivided attention. Give it a small protected place and leave a clear note for whatever must wait.
